@@ -1,0 +1,3 @@
+# Required by Easy Anti-Cheat Linux v2. lockdown=integrity refuses unsigned
+# kernel modules, so any out-of-tree module this image adds must be signed.
+kargs = ["lockdown=integrity", "iommu.passthrough=0", "sysctl.kernel.kexec_load_disabled=1"]

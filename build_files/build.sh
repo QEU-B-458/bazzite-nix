@@ -12,22 +12,6 @@ cp -avf "/ctx/system_files"/. /
 # no COPR or RPM Fusion needed.
 dnf5 install -y corectrl
 
-# goxlr-utility is not in any repo; upstream ships an RPM on GitHub releases.
-# Pinned by version and checksum so a retagged release cannot change the build.
-# Verified byte-identical to the copy currently layered on the host.
-GOXLR_VER=1.2.4
-GOXLR_SHA=a3006b5536f98d162904c41a407c66810df2509ef47bb6457cbc8f2a05c297ea
-curl -fsSL -o /tmp/goxlr.rpm \
-  "https://github.com/GoXLR-on-Linux/goxlr-utility/releases/download/v${GOXLR_VER}/goxlr-utility-${GOXLR_VER}-1.x86_64.rpm"
-echo "${GOXLR_SHA}  /tmp/goxlr.rpm" | sha256sum -c -
-dnf5 install -y /tmp/goxlr.rpm
-rm -f /tmp/goxlr.rpm
-
-# The RPM ships no systemd unit -- upstream expects you to launch the daemon by
-# hand from its desktop entry. system_files/ provides a user unit; enable it
-# globally so it starts with the graphical session instead.
-systemctl --global enable goxlr-daemon.service
-
 ### Obscura VPN
 #
 # A system service, an SELinux module and a sysusers group: none of which nix
@@ -89,7 +73,7 @@ dnf5 install -y monado xr-hardware
 setcap CAP_SYS_NICE=eip /usr/bin/monado-service
 getcap /usr/bin/monado-service | grep -q cap_sys_nice
 
-# xrizer is not packaged for Fedora; pinned upstream release, as with goxlr.
+# xrizer is not packaged for Fedora; pinned upstream release.
 # Used over Fedora's opencomposite, which upstream no longer maintains.
 # Bump by hand: neither dependabot nor renovate watches it.
 XRIZER_VER=0.6
