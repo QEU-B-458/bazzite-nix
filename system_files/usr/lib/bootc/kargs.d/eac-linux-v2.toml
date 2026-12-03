@@ -1,3 +1,5 @@
 # Required by Easy Anti-Cheat Linux v2. lockdown=integrity refuses unsigned
 # kernel modules, so any out-of-tree module this image adds must be signed.
-kargs = ["lockdown=integrity", "iommu.passthrough=0", "sysctl.kernel.kexec_load_disabled=1"]
+# intel_iommu=on does nothing on AMD, but EAC's launch check looks for it on
+# the command line regardless of CPU vendor.
+kargs = ["lockdown=integrity", "iommu.passthrough=0", "intel_iommu=on", "sysctl.kernel.kexec_load_disabled=1"]
